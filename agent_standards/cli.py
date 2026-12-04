@@ -21,6 +21,7 @@ from . import __version__
 from .discover.ast_mine import discover
 from .enforce.check import enforce
 from .evals import score_change
+from .hardening import load_dotenv, redact, risk_scan, setup_logging, utc_now, write_summary
 from .index.store import Store, Standard
 from .inject.injector import inject, RENDERERS
 
@@ -158,6 +159,35 @@ def cmd_sync(args):
     print(f"synced {moved} standard(s) to base profile {store.base_dir}")
 
 
+def cmd_status(args):
+    store = _store(args)
+    approved = store.load_all(statuses=("approved",))
+    candidates = store.load_all(statuses=("candidate",))
+    payload = {
+        "profile": store.project_dir,
+        "base_profile": store.base_dir,
+        "approved": len(approved),
+        "candidates": len(candidates),
+        "critical": sum(1 for s in approved if s.critical),
+        "ollama_url": os.environ.get("AGENT_STANDARDS_OLLAMA_URL", "http://localhost:11434"),
+        "time": utc_now(),
+    }
+    print(json.dumps(payload, indent=2))
+    if args.json_out:
+        write_summary(args.json_out, payload)
+        print(f"summary: {args.json_out}")
+    return 0
+
+
+def cmd_risk_scan(args):
+    findings = risk_scan(args.path)
+    payload = {"path": args.path, "findings": findings, "count": len(findings), "time": utc_now()}
+    print(json.dumps(payload, indent=2))
+    if args.json_out:
+        write_summary(args.json_out, payload)
+    return 1 if findings and args.fail_on_findings else 0
+
+
 def build_parser():
     p = argparse.ArgumentParser(prog="agent-standards",
                                 description=__doc__)
@@ -214,12 +244,30 @@ def build_parser():
 
     sub.add_parser("list").set_defaults(func=cmd_list)
     sub.add_parser("sync").set_defaults(func=cmd_sync)
+
+    st = sub.add_parser("status", help="print JSON status for the active profile")
+    st.add_argument("--json-out", default="")
+    st.set_defaults(func=cmd_status)
+
+    rs = sub.add_parser("risk-scan", help="flag risky code patterns (report only)")
+    rs.add_argument("path", nargs="?", default=".")
+    rs.add_argument("--json-out", default="")
+    rs.add_argument("--fail-on-findings", action="store_true")
+    rs.set_defaults(func=cmd_risk_scan)
     return p
 
 
 def main(argv=None):
-    args = build_parser().parse_args(argv)
-    return args.func(args) or 0
+    load_dotenv(os.environ.get("AGENT_STANDARDS_DOTENV", ".env"))
+    setup_logging(os.environ.get("AGENT_STANDARDS_LOG_LEVEL", "INFO"))
+    try:
+        args = build_parser().parse_args(argv)
+        return args.func(args) or 0
+    except KeyboardInterrupt:
+        return 130
+    except Exception as exc:
+        print(f"error: {redact(exc)}", file=sys.stderr)
+        return 1
 
 
 if __name__ == "__main__":

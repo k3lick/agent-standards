@@ -103,6 +103,18 @@ approved project standards back to your base profile for reuse.
 - **Advisory by default, enforced only by explicit opt-in** (`critical: true`).
 - **Deterministic** — same tree in, same candidates out; retrieval is stable.
 
+## Backend operations
+
+Environment is read from real env vars first, with an optional `.env` fallback that never overrides them. Error output is redacted for token patterns (Bearer, `sk-`, `ghp_`, `github_pat_`).
+
+```bash
+agent-standards status                 # JSON profile/standard counts
+agent-standards risk-scan .            # flag eval/exec/shell=True/pickle/unsafe YAML/TLS-off/secrets
+agent-standards status --json-out run-summary.json
+```
+
+`risk-scan` is report-only and never edits code. The dashboard server remains bound to `127.0.0.1` by default.
+
 ## Development
 
 ```bash
