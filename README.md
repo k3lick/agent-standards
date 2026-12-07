@@ -73,9 +73,40 @@ plus `.claude/commands/` and `.cursor/rules/` where those exist.
 
 ## Install
 
+### Linux (bash)
+
 ```bash
+git clone https://github.com/k3lick/agent-standards.git
+cd agent-standards
 pip install -e .          # full CLI
 ./install.sh              # in your project: profile + agent command prompts
+```
+
+### macOS (bash/zsh)
+
+```bash
+git clone https://github.com/k3lick/agent-standards.git
+cd agent-standards
+pip3 install -e .         # full CLI (python3 required; shell layer needs no deps)
+./install.sh              # in your project: profile + agent command prompts
+```
+
+### Windows (PowerShell)
+
+```powershell
+git clone https://github.com/k3lick/agent-standards.git
+cd agent-standards
+py -m pip install -e .   # full Python CLI
+```
+
+> On Windows the Python CLI (`agent-standards`) works natively. The POSIX
+> shell entrypoint (`bin/agent-standards`) needs Git Bash or WSL.
+
+Run it:
+
+```bash
+agent-standards --help
+agent-standards init
 ```
 
 ## Usage
