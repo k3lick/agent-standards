@@ -10,7 +10,7 @@ from agent_standards.discover.ast_mine import discover
 from agent_standards.discover.llm_draft import draft
 from agent_standards.enforce.check import enforce
 from agent_standards.evals import score_change
-from agent_standards.index.store import Store, Standard, Evidence
+from agent_standards.index.store import Evidence, Standard, Store
 
 FIXTURE = os.path.join(os.path.dirname(__file__), "fixtures", "sample_project")
 

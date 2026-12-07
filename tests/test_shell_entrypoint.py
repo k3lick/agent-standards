@@ -12,7 +12,7 @@ import pytest
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 
-from agent_standards.index.store import Store, Standard  # noqa: E402
+from agent_standards.index.store import Standard, Store  # noqa: E402
 
 REPO = os.path.join(os.path.dirname(__file__), "..")
 BIN = os.path.join(REPO, "bin", "agent-standards")

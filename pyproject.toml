@@ -17,8 +17,27 @@ classifiers = [
     "Topic :: Software Development :: Documentation",
 ]
 
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.1"]
+
 [project.scripts]
 agent-standards = "agent_standards.cli:main"
 
 [tool.setuptools.packages.find]
 include = ["agent_standards*"]
+
+[tool.ruff]
+target-version = "py310"
+line-length = 88
+
+[tool.ruff.lint]
+# Conservative baseline: pyflakes + pycodestyle errors + import sorting.
+# No formatter enforcement (ruff format would reflow 20 files) and no
+# opinionated rules (SIM/BLE/PLW/S/UP) — those would require behaviour
+# or style changes beyond hygiene.
+select = ["E4", "E7", "E9", "F", "I"]
+
+[tool.ruff.lint.per-file-ignores]
+# Fixture projects are test data for the AST miner; their imports and
+# style are deliberately varied and pinned by reference-value tests.
+"tests/fixtures/**" = ["ALL"]

@@ -21,9 +21,16 @@ from . import __version__
 from .discover.ast_mine import discover
 from .enforce.check import enforce
 from .evals import score_change
-from .hardening import load_dotenv, redact, risk_scan, setup_logging, utc_now, write_summary
-from .index.store import Store, Standard
-from .inject.injector import inject, RENDERERS
+from .hardening import (
+    load_dotenv,
+    redact,
+    risk_scan,
+    setup_logging,
+    utc_now,
+    write_summary,
+)
+from .index.store import Store
+from .inject.injector import RENDERERS, inject
 
 
 def _store(args) -> Store:

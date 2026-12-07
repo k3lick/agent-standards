@@ -5,7 +5,6 @@ tests catch the drift.
 """
 
 import os
-import shutil
 
 import pytest
 

@@ -10,10 +10,13 @@ from __future__ import annotations
 import ast
 import os
 
-from .index.store import Standard
 from .discover.ast_mine import (
-    iter_python_files, mine_functions, mine_classes, mine_docstrings,
-    mine_annotations, mine_imports, mine_test_files, _default_patterns,
+    _default_patterns,
+    mine_annotations,
+    mine_classes,
+    mine_docstrings,
+    mine_functions,
+    mine_imports,
 )
 
 

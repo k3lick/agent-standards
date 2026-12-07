@@ -3,7 +3,6 @@ values), shell + python export, self-contained dashboard, and serve."""
 
 import json
 import os
-import re
 import subprocess
 import sys
 import time
@@ -14,7 +13,7 @@ import pytest
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 
 from agent_standards.cli import main  # noqa: E402
-from agent_standards.index.store import Store, Standard, Evidence  # noqa: E402
+from agent_standards.index.store import Evidence, Standard, Store  # noqa: E402
 
 REPO = os.path.join(os.path.dirname(__file__), "..")
 BIN = os.path.join(REPO, "bin", "agent-standards")

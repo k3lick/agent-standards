@@ -2,8 +2,8 @@
 
 import pytest
 
-from agent_standards.index.retrieval import retrieve, build_index
-from agent_standards.index.store import Standard, Evidence
+from agent_standards.index.retrieval import retrieve
+from agent_standards.index.store import Evidence, Standard
 from agent_standards.inject.injector import inject
 
 
