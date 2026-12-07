@@ -5,3 +5,5 @@ __pycache__/
 .agent-standards/
 build/
 dist/
+.env
+.ruff_cache/
