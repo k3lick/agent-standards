@@ -9,7 +9,7 @@ description = "Discover, index, and inject your codebase's coding standards into
 readme = "README.md"
 requires-python = ">=3.10"
 license = { text = "MIT" }
-authors = [{ name = "malwar77" }]
+authors = [{ name = "k3lick" }]
 dependencies = ["PyYAML>=6.0"]
 classifiers = [
     "License :: OSI Approved :: MIT License",
